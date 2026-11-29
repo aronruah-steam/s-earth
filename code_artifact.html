@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高中地球科學數位教學網 | 108課綱互動學習平台</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        deepsea: {
+                            950: '#071324',
+                            900: '#0B1D36',
+                            800: '#132B4C',
+                            700: '#1E3F6B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style id="custom-styles">
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.25s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- ==================== 動態應用程式掛載點 (匯出 index.html 時會自動清空) ==================== -->
+    <div id="app" class="flex-grow flex flex-col"></div>
+    <div id="modal-root"></div>
+    <div id="toast-root" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== 內嵌網站資料庫 (一鍵匯出 index.html 時會自動更新此區塊) ==================== -->
+    <script id="app-data" type="application/json">
+{
+  "siteTitle": "高中地球科學數位教學網",
+  "siteSubtitle": "108課綱互動學習與數位講義平台",
+  "announcements": [
+    {
+      "id": "ann-1",
+      "date": "2026-11-28",
+      "tag": "重要",
+      "title": "【天文觀測通知】本週五晚間操場舉辦「冬季大三角與木星衝」望遠鏡觀測",
+      "content": "歡迎全校同學自由參加！現場架設 8 吋折反射式天文望遠鏡，可清晰觀測木星四大伽利略衛星與獵戶座大星雲（M42）。全程參與並完成觀測紀錄表者，可獲得地球科學平時成績加分 2 分。"
+    },
+    {
+      "id": "ann-2",
+      "date": "2026-11-24",
+      "tag": "考試",
+      "title": "第二次定期評量（期中考）地球科學科考試範圍與重點提醒",
+      "content": "本次段考範圍為「第一章 太空中的地球」全章，以及「第二章 動態的地球與板塊」2-1 至 2-2 節。請同學務必點擊各次綱分頁複習學習目標、板塊邊界圖表與延伸影片。"
+    },
+    {
+      "id": "ann-3",
+      "date": "2026-11-18",
+      "tag": "作業",
+      "title": "「台灣板塊構造與花東縱谷剖面」探究學習單繳交提醒",
+      "content": "請參考 2-1 節講義內容，繪製歐亞板塊與菲律賓海板塊在花蓮外海與台灣南端的雙向隱沒示意圖，並於下週三晚上 11:59 前上傳至 Google Classroom。"
+    },
+    {
+      "id": "ann-4",
+      "date": "2026-11-10",
+      "tag": "一般",
+      "title": "本學期地球科學數位教學網正式上線！",
+      "content": "本網站收錄 108 課綱四大核心主題講義與精選影音資源，支援手機與平板隨時預習複習，歡迎將各單元網址加入書籤。"
+    }
+  ],
+  "units": [
+    {
+      "id": "unit-space",
+      "title": "第一章 太空中的地球",
+      "description": "從大霹靂宇宙演化出發，認識星系尺度、太陽系結構，以及地球成為生命搖籃的獨特適居條件。",
+      "icon": "fa-meteor",
+      "color": "indigo",
+      "lessons": [
+        {
+          "id": "sub-1-1",
+          "title": "1-1 宇宙的起源與星系尺度",
+          "objectives": [
+            "理解大霹靂學說（Big Bang）的兩大核心觀測證據：哈伯定律與宇宙微波背景輻射。",
+            "能正確排列由小到大的天體尺度層級，並區分天文單位（AU）與光年（ly）的適用情境。",
+            "認識光譜紅移現象與宇宙膨脹之間的物理關聯。"
+          ],
+          "content": "現代宇宙學指出，宇宙起源於約 138 億年前的一次「大霹靂」（Big Bang）。當時宇宙處於極高溫、極高密度的奇異點狀態，隨後經歷劇烈膨脹與冷卻，逐步形成基本粒子、氫與氦原子核，並在萬有引力作用下凝聚出第一代恆星與星系。\n\n【關鍵證據一：哈伯定律與光譜紅移】\n1929 年天文學家哈伯（Edwin Hubble）觀測遙遠星系時，發現絕大多數星系的光譜譜線皆向波長較長的紅光端偏移（紅移現象），且星系距離地球越遠，遠離的速度越快，直接證實了宇宙空間正在持續膨脹。\n\n【關鍵證據二：宇宙微波背景輻射（CMB）】\n大霹靂後約 38 萬年，宇宙冷卻至約 3000K，光線開始能在宇宙中自由傳播。歷經 138 億年的宇宙膨脹冷卻，這道古老的餘暉如今轉變為充滿全天空、絕對溫度約 2.7K 的微波輻射。\n\n【宇宙尺度的量測單位】\n• 天文單位（AU）：地球到太陽的平均距離（約 1.5 億公里），適用於太陽系內。\n• 光年（ly）：光在真空中行進一年所走的距離（約 9.46 兆公里），適用於恆星與星系間。\n• 尺度排序：地球 ＜ 地月系 ＜ 太陽系 ＜ 銀河系（直徑約 10 萬光年）＜ 本星系群 ＜ 可觀測宇宙。",
+          "youtubeUrl": "https://www.youtube.com/watch?v=wNDGgL73ihY",
+          "resources": [
+            { "title": "臺北市立天文科學教育館 — 宇宙演化專區", "url": "https://tam.gov.taipei/" },
+            { "title": "NASA James Webb 韋伯太空望遠鏡最新影像", "url": "https://webbtelescope.org/" }
+          ]
+        },
+        {
+          "id": "sub-1-2",
+          "title": "1-2 太陽系成員與地球適居條件",
+          "objectives": [
+            "比較「類地行星」與「類木行星」在體積、密度、成分與衛星數量的差異。",
+            "分析地球位於太陽系「適居帶」且能長期維持液態水的三大關鍵環境條件。",
+            "解釋為何金星與地球大小相近，表面溫度卻高達 460°C。"
+          ],
+          "content": "太陽系形成於約 46 億年前的太陽星雲收縮。依據距離太陽的遠近與物理性質，八大行星可分為兩大族群：\n\n1. 類地行星（水星、金星、地球、火星）：靠近太陽，溫度較高，輕氣體難以留存，因此主要由矽酸鹽岩石與金屬構成。特徵為「體積小、質量小、平均密度大（約 3.9～5.5 g/cm³）、衛星少、無行星環」。\n2. 類木行星（木星、土星、天王星、海王星）：遠離太陽，低溫使大量氫、氦氣體與冰物質得以聚集。特徵為「體積大、質量大、平均密度小（約 0.7～1.6 g/cm³）、衛星多、皆有行星環」。\n\n【地球成為生命搖籃的三大黃金條件】\n• 適中的日地距離（適居帶）：地球距離太陽約 1 AU，地表均溫約 15°C，使水能以液態穩定存在，成為生命化學反應的溶劑。\n• 適當的質量與大氣層：足夠的重力留住氮氣、氧氣與適度溫室氣體，既能調節日夜溫差，也能阻擋多數流星體與紫外線（臭氧層）。\n• 強大的地球磁場：液態鐵鎳外核的對流產生偶極磁場，能有效偏轉高能帶電的太陽風粒子，保護大氣層不被吹散。",
+          "youtubeUrl": "https://www.youtube.com/watch?v=libKVRa01L8",
+          "resources": [
+            { "title": "NASA Solar System Exploration 太陽系互動探索", "url": "https://science.nasa.gov/solar-system/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-plate",
+      "title": "第二章 動態的地球與板塊",
+      "description": "透過地震波探索地球內部圈層，掌握板塊構造學說三大邊界，並認識台灣活躍的造山運動與地震成因。",
+      "icon": "fa-volcano",
+      "color": "amber",
+      "lessons": [
+        {
+          "id": "sub-2-1",
+          "title": "2-1 地球內部結構與板塊構造學說",
+          "objectives": [
+            "了解科學家如何利用地震波（P波、S波）波速變化推知地球內部分層與外核液態特性。",
+            "正確區分「地殼／地函／地核」與「岩石圈／軟流圈」兩種分類標準。",
+            "比較張裂性、聚合性與錯動性三大板塊邊界的地質地形與地震火山特徵。"
+          ],
+          "content": "人類無法直接鑽探至地心，但地震發生時釋放的地震波就像地球的「X 光」。P 波（縱波）可通過固體、液體與氣體；S 波（橫波）僅能通過固體。科學家發現 S 波在地下約 2900 公里（古騰堡不連續面）突然消失，證實了地球「外核」為液態。\n\n【板塊構造的核心定義】\n地球依岩石力學性質可分為剛硬易碎的「岩石圈」（包含地殼＋最上部地函，厚約 100 公里）與其下具可塑性、部分熔融的「軟流圈」。所謂的「板塊」指的就是破裂成數大塊的岩石圈，受地函熱對流驅動而在軟流圈上緩慢滑動。\n\n【三大板塊邊界類型比較】\n• 張裂性邊界（中洋脊、東非大裂谷）：板塊相背分離，軟流圈減壓熔融湧出玄武岩質岩漿，形成新海洋地殼，伴隨淺源地震。\n• 聚合性邊界（海溝、島弧、造山帶）：板塊相向擠壓，密度較大的海洋板塊隱沒至軟流圈，產生淺、中、深源地震與安山岩質火山。\n• 錯動性邊界（轉形斷層，如美國聖安德列斯斷層）：板塊水平錯動，以淺源地震為主，極少伴隨火山活動。",
+          "youtubeUrl": "https://www.youtube.com/watch?v=RA2-Vc4PIOY",
+          "resources": [
+            { "title": "經濟部地質調查及礦業管理中心 — 台灣地質知識服務網", "url": "https://twgeoref.gsmma.gov.tw/" },
+            { "title": "中央氣象署地震測報中心 — 即時地震資訊", "url": "https://scweb.cwa.gov.tw/" }
+          ]
+        },
+        {
+          "id": "sub-2-2",
+          "title": "2-2 台灣的地質構造與地震防災",
+          "objectives": [
+            "說明台灣位於歐亞板塊與菲律賓海板塊交界處的雙向隱沒構造特徵。",
+            "區分「地震規模（M）」與「地震震度（級）」的物理意義與差異。",
+            "認識台灣常見的活動斷層與正確的地震防災應變原則。"
+          ],
+          "content": "台灣島誕生於約 500～600 萬年前的「蓬萊造山運動」，位於歐亞板塊與菲律賓海板塊的聚合性交界處，菲律賓海板塊正以每年約 8 公分的速度向西北方推擠歐亞板塊。\n\n【台灣獨特的雙向隱沒】\n• 台灣東北方（琉球海溝）：菲律賓海板塊向北隱沒至歐亞板塊下方，造就了琉球島弧、沖繩海槽與龜山島、大屯火山群。\n• 台灣南方（馬尼拉海溝）：歐亞板塊向東隱沒至菲律賓海板塊下方，形成呂宋島弧（包含綠島、蘭嶼與海岸山脈）。\n• 花東縱谷：兩大板塊在陸地上的縫合線，西側為歐亞板塊（中央山脈），東側為菲律賓海板塊（海岸山脈）。\n\n【地震規模 vs. 地震震度】\n• 地震規模（Magnitude）：代表地震釋放的「總能量大小」，同一次地震在世界各地測得的規模只有「一個」數值（如芮氏規模 7.2，無單位）。\n• 地震震度（Intensity）：代表各地感受到的「搖晃程度與破壞力」，隨震央距離與地質條件不同而異（台灣採 0～7 級，含 5弱/5強、6弱/6強）。",
+          "youtubeUrl": "",
+          "resources": [
+            { "title": "台灣活動斷層查詢系統", "url": "https://faultnew.gsmma.gov.tw/" },
+            { "title": "內政部消防署 — 消防防災館（地震防護）", "url": "https://www.tfdp.com.tw/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-atmosphere",
+      "title": "第三章 變動的大氣",
+      "description": "剖析大氣垂直分層、鋒面與颱風等劇烈天氣系統，建立閱讀地面天氣圖與預判氣象變化的素養。",
+      "icon": "fa-cloud-sun-rain",
+      "color": "sky",
+      "lessons": [
+        {
+          "id": "sub-3-1",
+          "title": "3-1 大氣的垂直分層與能量收支",
+          "objectives": [
+            "繪製並說明對流層、平流層、中氣層與增溫層的氣溫隨高度變化曲線。",
+            "解釋為何天氣現象幾乎都發生於對流層，以及平流層適合客機飛行的原因。",
+            "理解太陽短波輻射與地表長波輻射所構成的自然溫室效應機制。"
+          ],
+          "content": "地球大氣層依氣溫隨高度變化的轉折，由下而上分為四層：\n\n1. 對流層（0～12 公里）：集中了約 80% 的大氣質量與幾乎全部的水氣。因熱源主要來自「地表吸收太陽短波後釋放的長波輻射」，故高度每上升 1 公里氣溫約下降 6.5°C。下暖上冷導致垂直對流旺盛，所有風、雲、雨、雪、雷暴等天氣現象皆發生於此。\n2. 平流層（12～50 公里）：內含「臭氧層」（約 20～30 公里處濃度最高），因臭氧大量吸收太陽紫外線而使氣溫隨高度「上升」。呈現下冷上暖的穩定結構，垂直對流極弱，是長途民航客機最理想的巡航層。\n3. 中氣層（50～85 公里）：缺乏吸收輻射的氣體，氣溫隨高度下降，頂部為大氣層最低溫處（約 -90°C），流星多在此層燃燒。\n4. 增溫層（85 公里以上）：空氣極稀薄，氣體分子直接吸收高能太陽輻射而游離（形成電離層），氣溫隨高度急遽上升，也是極光發生的區域。",
+          "youtubeUrl": "https://www.youtube.com/watch?v=5sg9sCOXFIk",
+          "resources": [
+            { "title": "中央氣象署 — 氣象百科與大氣知識", "url": "https://www.cwa.gov.tw/V8/C/K/Encyclopedia/nous/index.html" }
+          ]
+        },
+        {
+          "id": "sub-3-2",
+          "title": "3-2 氣團、鋒面與台灣的季風氣候",
+          "objectives": [
+            "區分冷鋒、暖鋒、滯留鋒與囚錮鋒的符號、剖面結構及過境前後的天氣變化。",
+            "說明台灣梅雨季（滯留鋒）與夏秋颱風的成因與防災重點。",
+            "學會解讀地面天氣圖上的等壓線、高低氣壓中心與風向判斷。"
+          ],
+          "content": "當大範圍空氣停留在性質均勻的地表（如西伯利亞大陸或太平洋海面）足夠時間，會獲得與地表相似的溫濕度，稱為「氣團」。性質不同的冷暖氣團相遇時，交界處會形成傾斜的過渡帶，稱為「鋒面」。\n\n【常見鋒面與天氣特徵】\n• 冷鋒：冷氣團主動推進，迫使暖空氣劇烈抬升，常在鋒面附近形成發展旺盛的積雨雲，帶來短時強降雨、雷雨與氣溫驟降。\n• 暖鋒：暖氣團主動爬升至冷氣團上方，雲層較廣且平緩（層雲為主），在鋒面前方帶來大範圍的連續性小雨。\n• 滯留鋒：冷暖氣團勢力相當、停滯不前，是台灣每年 5～6 月「梅雨季」的主要成因，易造成連日豪雨與土石流。\n\n【北半球氣壓與風向判讀】\n受科氏力向右偏轉與地面摩擦力影響：\n• 高氣壓中心（H）：空氣下沉、天氣晴朗，地面氣流呈「順時針向外輻散」。\n• 低氣壓中心（L）：空氣輻合上升、易成雲致雨，地面氣流呈「逆時針向內輻合」（颱風即為強烈發展的熱帶低氣壓）。",
+          "youtubeUrl": "",
+          "resources": [
+            { "title": "中央氣象署 — 最新地面天氣圖", "url": "https://www.cwa.gov.tw/V8/C/W/analysis.html" },
+            { "title": "Windy 全球即時風場與氣象互動地圖", "url": "https://www.windy.com/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-ocean",
+      "title": "第四章 浩瀚的海洋與氣候變遷",
+      "description": "探索海水性質、全球溫鹽環流、聖嬰現象（ENSO）海氣交互作用，以及全球暖化下的永續行動。",
+      "icon": "fa-water",
+      "color": "teal",
+      "lessons": [
+        {
+          "id": "sub-4-1",
+          "title": "4-1 海水溫鹽結構、洋流與黑潮",
+          "objectives": [
+            "認識海水平均鹽度（約 35‰）與表層混合層、斜溫層、深層水的垂直溫度分布。",
+            "說明流經台灣東岸的「黑潮」對台灣氣候、漁業與海洋生態的深遠影響。",
+            "理解深海「溫鹽環流」如何調節全球熱量分布。"
+          ],
+          "content": "海洋覆蓋了地球約 71% 的表面積，是地球最大的熱量儲存庫。海水的平均鹽度約為千分之 35（35‰），主要鹽類為氯化鈉與氯化鎂。\n\n【海水溫度的垂直三層結構】\n• 混合層（表層至約 100～200 公尺）：受陽光照射與風浪充分攪拌，溫度高且上下均勻。\n• 斜溫層（約 200～1000 公尺）：深度增加時溫度急遽下降的過渡層（高緯度海域因表層已極冷，無明顯斜溫層）。\n• 深層水（1000 公尺以下）：終年低溫（約 2～4°C）且穩定，佔全球海水總體積約 80%。\n\n【台灣東岸的海洋動脈：黑潮】\n黑潮是北太平洋西邊界最強勁的暖流，由赤道北赤道洋流向北偏轉而成，終年沿著台灣東岸向東北流往日本。黑潮具有「高溫、高鹽、流速快、水色深藍（浮游生物少、透明度高）」等特徵，不僅調節台灣冬季氣溫，也為台灣東部帶來迴游性魚類（如鬼頭刀、鮪魚、飛魚）與豐富的漁業資源。",
+          "youtubeUrl": "https://www.youtube.com/watch?v=p4pWafuvfin",
+          "resources": [
+            { "title": "國家海洋研究院 — 台灣海域即時海流觀測網", "url": "https://www.namr.gov.tw/" }
+          ]
+        },
+        {
+          "id": "sub-4-2",
+          "title": "4-2 聖嬰現象（ENSO）與全球氣候變遷",
+          "objectives": [
+            "比較正常年、聖嬰年與反聖嬰年赤道太平洋東西岸的海溫、氣壓、降雨與湧升流變化。",
+            "分析工業革命以來人類活動如何加劇溫室效應，導致海平面上升與極端氣候。",
+            "思考淨零碳排（Net Zero）與個人減碳行動的實踐方向。"
+          ],
+          "content": "大氣與海洋透過熱量與動量交換緊密相連，其中最具代表性的大規模海氣交互作用即為「聖嬰—南方震盪現象」（ENSO）。\n\n【正常年 vs. 聖嬰年】\n• 正常年：赤道太平洋吹拂穩定的東南信風，將溫暖表層海水推向西太平洋（印尼、澳洲），使西岸暖濕多雨；東太平洋（秘魯外海）深層冷海水上湧形成「湧升流」，帶來豐富營養鹽與豐沛漁獲，氣候乾燥少雨。\n• 聖嬰年（El Niño）：赤道東風異常減弱甚至轉為西風，西太平洋暖水向東回流至秘魯外海，導致東太平洋海溫異常偏高、湧升流受抑（漁獲銳減）且暴雨成災；西太平洋則反常出現乾旱與森林大火。\n• 反聖嬰年（La Niña）：赤道東風異常增強，使正常年的氣候特徵更加極端化。\n\n【全球暖化與永續行動】\n根據 IPCC 評估報告，人類燃燒化石燃料與土地開發使大氣二氧化碳濃度已突破 420 ppm，造成全球均溫上升、冰川融化、海水熱膨脹與酸化。面對氣候危機，各國正積極推動 2050 淨零排放，透過再生能源轉型、低碳飲食與節能減碳，共同守護地球家園。",
+          "youtubeUrl": "https://www.youtube.com/watch?v=WPA-KHYdDv8",
+          "resources": [
+            { "title": "台灣氣候變遷推估資訊與調適知識平台 (TCCIP)", "url": "https://tccip.ncdr.nat.gov.tw/" },
+            { "title": "NOAA Climate.gov 聖嬰現象監測儀表板", "url": "https://www.climate.gov/enso" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <!-- ==================== 核心邏輯 (路由、資料管理、渲染、GitHub 直接覆蓋匯出) ==================== -->
+    <script>
+        const DRAFT_STORAGE_KEY = 'earth_science_gh_draft_v2';
+
+        // 應用程式全域狀態
+        const state = {
+            data: null,               // 當前顯示與編輯的資料
+            onlineData: null,         // 基準線上資料 (來自 data.json 或 #app-data)
+            dataSource: 'embedded',   // 'external-json' | 'embedded'
+            hasDraft: false,          // 是否有未發佈的本地草稿
+            isTeacherMode: false,     // 預設進入乾淨的學生瀏覽模式
+            route: { view: 'home', unitId: null, subId: null }
+        };
+
+        // 顏色與圖示對應設定
+        const COLOR_THEMES = {
+            indigo: { bg: 'from-indigo-900 to-deepsea-900', badge: 'bg-indigo-100 text-indigo-700', border: 'hover:border-indigo-400', iconBg: 'bg-indigo-500/20 text-indigo-200', accent: 'text-indigo-600' },
+            amber:  { bg: 'from-amber-800 to-orange-950',   badge: 'bg-amber-100 text-amber-800',   border: 'hover:border-amber-400',  iconBg: 'bg-amber-500/20 text-amber-200',   accent: 'text-amber-600' },
+            sky:    { bg: 'from-sky-800 to-deepsea-900',    badge: 'bg-sky-100 text-sky-700',       border: 'hover:border-sky-400',    iconBg: 'bg-sky-500/20 text-sky-200',       accent: 'text-sky-600' },
+            teal:   { bg: 'from-teal-800 to-emerald-950',   badge: 'bg-teal-100 text-teal-700',     border: 'hover:border-teal-400',   iconBg: 'bg-teal-500/20 text-teal-200',     accent: 'text-teal-600' },
+            slate:  { bg: 'from-slate-800 to-slate-950',    badge: 'bg-slate-200 text-slate-700',   border: 'hover:border-slate-400',  iconBg: 'bg-slate-500/20 text-slate-200',   accent: 'text-slate-600' }
+        };
+
+        const ANN_TAG_STYLES = {
+            '重要': 'bg-rose-100 text-rose-700 border-rose-200',
+            '考試': 'bg-amber-100 text-amber-800 border-amber-200',
+            '作業': 'bg-teal-100 text-teal-700 border-teal-200',
+            '一般': 'bg-slate-100 text-slate-700 border-slate-200'
+        };
+
+        // ==================== 1. 初始化與資料載入 ====================
+        async function initApp() {
+            // 檢查網址是否包含 ?admin=1 自動進入教師編輯模式
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('admin') === '1') {
+                state.isTeacherMode = true;
+            }
+
+            // 讀取內嵌資料作為保底
+            let embeddedData = null;
+            try {
+                const scriptEl = document.getElementById('app-data');
+                embeddedData = JSON.parse(scriptEl.textContent);
+            } catch (e) {
+                console.error('解析內嵌資料失敗:', e);
+                embeddedData = { siteTitle: '高中地球科學數位教學網', siteSubtitle: '108課綱', announcements: [], units: [] };
+            }
+
+            // 若處於 http/https 環境 (如 GitHub Pages)，優先嘗試 fetch 外部 data.json
+            let loadedBaseData = embeddedData;
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                try {
+                    const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+                    if (res.ok) {
+                        const json = await res.json();
+                        if (json && Array.isArray(json.units) && Array.isArray(json.announcements)) {
+                            loadedBaseData = json;
+                            state.dataSource = 'external-json';
+                        }
+                    }
+                } catch (err) {
+                    // 無外部 data.json 時靜默降級使用內嵌資料
+                    state.dataSource = 'embedded';
+                }
+            }
+
+            state.onlineData = deepClone(loadedBaseData);
+
+            // 檢查 localStorage 是否有老師尚未發佈的本地草稿
+            try {
+                const draftRaw = localStorage.getItem(DRAFT_STORAGE_KEY);
+                if (draftRaw) {
+                    const draftData = JSON.parse(draftRaw);
+                    if (draftData && Array.isArray(draftData.units)) {
+                        state.data = draftData;
+                        state.hasDraft = true;
+                    } else {
+                        state.data = deepClone(state.onlineData);
+                    }
+                } else {
+                    state.data = deepClone(state.onlineData);
+                }
+            } catch (e) {
+                state.data = deepClone(state.onlineData);
+            }
+
+            // 監聽 Hash 路由變更 (支援瀏覽器上一頁/下一頁與直接分享單元網址)
+            window.addEventListener('hashchange', handleRouteChange);
+            handleRouteChange();
+        }
+
+        function saveDraft() {
+            try {
+                localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(state.data));
+                state.hasDraft = true;
+            } catch (e) {
+                showToast('瀏覽器儲存空間不足，請先匯出備份！', 'error');
+            }
+        }
+
+        // ==================== 2. Hash 路由管理 ====================
+        function handleRouteChange() {
+            const hash = window.location.hash || '';
+            const match = hash.match(/^#lesson\/([^/]+)\/([^/]+)$/);
+            if (match) {
+                const unitId = decodeURIComponent(match[1]);
+                const subId = decodeURIComponent(match[2]);
+                const unit = state.data.units.find(u => u.id === unitId);
+                const lesson = unit ? unit.lessons.find(l => l.id === subId) : null;
+
+                if (unit && lesson) {
+                    state.route = { view: 'lesson', unitId, subId };
+                    renderApp();
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                    return;
+                }
+            }
+            // 預設回到首頁
+            state.route = { view: 'home', unitId: null, subId: null };
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function goHome() {
+            if (window.location.hash) {
+                window.location.hash = '';
+            } else {
+                handleRouteChange();
+            }
+        }
+
+        function goLesson(unitId, subId) {
+            window.location.hash = `#lesson/${encodeURIComponent(unitId)}/${encodeURIComponent(subId)}`;
+        }
+
+        // ==================== 3. 主畫面渲染 ====================
+        function renderApp() {
+            const appEl = document.getElementById('app');
+            appEl.innerHTML = `
+                ${renderNavbar()}
+                ${state.isTeacherMode ? renderTeacherToolbar() : ''}
+                <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+                    ${state.route.view === 'home' ? renderHomeView() : renderLessonView()}
+                </main>
+                ${renderFooter()}
+            `;
+        }
+
+        function renderNavbar() {
+            return `
+                <header class="bg-deepsea-950 text-white sticky top-0 z-40 shadow-lg border-b border-deepsea-800">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
+                            <!-- 品牌 Logo -->
+                            <div onclick="goHome()" class="flex items-center gap-3 cursor-pointer group">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-sky-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                                    <i class="fa-solid fa-earth-asia text-xl text-white"></i>
+                                </div>
+                                <div>
+                                    <h1 class="text-lg sm:text-xl font-bold tracking-wide flex items-center gap-2">
+                                        ${escapeHTML(state.data.siteTitle)}
+                                        <span class="hidden md:inline-block text-[11px] font-medium bg-deepsea-800 text-teal-300 px-2 py-0.5 rounded-full border border-deepsea-700">108課綱</span>
+                                    </h1>
+                                    <p class="text-xs text-slate-400 hidden sm:block">${escapeHTML(state.data.siteSubtitle)}</p>
+                                </div>
+                            </div>
+
+                            <!-- 右側操作列 -->
+                            <div class="flex items-center gap-2.5 sm:gap-3">
+                                <button onclick="goHome()" class="px-3 py-2 rounded-lg bg-deepsea-900 hover:bg-deepsea-800 text-slate-200 text-sm font-medium transition border border-deepsea-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-house text-teal-400"></i>
+                                    <span class="hidden sm:inline">首頁總覽</span>
+                                </button>
+
+                                <!-- 教師編輯模式切換開關 -->
+                                <label class="flex items-center cursor-pointer bg-deepsea-900 px-3 py-2 rounded-lg border ${state.isTeacherMode ? 'border-amber-500/80' : 'border-deepsea-700'} hover:border-amber-400 transition select-none">
+                                    <div class="relative">
+                                        <input type="checkbox" class="sr-only" ${state.isTeacherMode ? 'checked' : ''} onchange="toggleTeacherMode(this.checked)">
+                                        <div class="block w-9 h-5 rounded-full transition-colors ${state.isTeacherMode ? 'bg-amber-500' : 'bg-slate-600'}"></div>
+                                        <div class="absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full transition-transform ${state.isTeacherMode ? 'translate-x-4' : 'translate-x-0'}"></div>
+                                    </div>
+                                    <span class="ml-2 text-xs sm:text-sm font-medium ${state.isTeacherMode ? 'text-amber-300' : 'text-slate-300'} flex items-center gap-1.5">
+                                        <i class="fa-solid fa-chalkboard-user"></i>
+                                        <span>${state.isTeacherMode ? '教師模式' : '教師編輯'}</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+            `;
+        }
+
+        function renderTeacherToolbar() {
+            return `
+                <div class="bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 text-white shadow-md">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium">
+                            <span class="bg-black/20 px-2.5 py-1 rounded-md flex items-center gap-1.5">
+                                <i class="fa-solid fa-pen-ruler"></i> 教師編輯模式運作中
+                            </span>
+                            ${state.hasDraft
+                                ? `<span class="bg-rose-700 text-white px-2.5 py-1 rounded-md flex items-center gap-1.5 animate-pulse shadow-sm">
+                                       <i class="fa-solid fa-circle-exclamation"></i> 有未發佈的本地修改（請點擊右側發佈覆蓋 GitHub）
+                                   </span>`
+                                : `<span class="text-amber-50/90 hidden md:inline">目前內容與線上版本一致（來源：${state.dataSource === 'external-json' ? '外部 data.json' : '內嵌 HTML 資料'}）</span>`
+                            }
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="openPublishModal()" class="px-3.5 py-1.5 rounded-lg bg-deepsea-950 hover:bg-deepsea-900 text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
+                                <i class="fa-brands fa-github text-base"></i> GitHub 發佈與備份中心
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHomeView() {
+            const sortedAnns = [...state.data.announcements].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            return `
+                <div class="space-y-8 fade-in">
+                    <!-- 歡迎橫幅 -->
+                    <section class="bg-gradient-to-br from-deepsea-950 via-deepsea-900 to-teal-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                        <div class="relative z-10 max-w-3xl">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/20 text-teal-200 text-xs font-semibold mb-3 border border-teal-400/30">
+                                <i class="fa-solid fa-compass"></i> 高中地球科學 108 課綱數位學習資源
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-bold mb-2">探索浩瀚宇宙，解碼地球脈動</h2>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                彙整天文、板塊地質、大氣氣象與海洋氣候變遷四大核心主綱。點擊下方各單元「次綱」即可進入專屬講義分頁，支援單頁網址直接分享與行動裝置閱讀。
+                            </p>
+                        </div>
+                        <i class="fa-solid fa-globe text-white/5 text-[10rem] absolute -right-8 -bottom-10 pointer-events-none"></i>
+                    </section>
+
+                    <!-- 公佈欄 (最新消息) -->
+                    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-800">最新消息公佈欄</h3>
+                                <span class="text-xs bg-slate-200 text-slate-600 px-2.5 py-0.5 rounded-full font-medium">${sortedAnns.length} 則</span>
+                            </div>
+                            ${state.isTeacherMode ? `
+                                <button onclick="openAnnModal()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-sm font-medium transition flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-plus"></i> 新增公告
+                                </button>
+                            ` : ''}
+                        </div>
+                        <div class="divide-y divide-slate-100">
+                            ${sortedAnns.length === 0 ? `
+                                <div class="p-8 text-center text-slate-400 text-sm">目前尚無任何公告消息。</div>
+                            ` : sortedAnns.map(ann => {
+                                const tagStyle = ANN_TAG_STYLES[ann.tag] || ANN_TAG_STYLES['一般'];
+                                return `
+                                    <div class="p-5 hover:bg-slate-50/70 transition flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                                        <div class="space-y-1.5 flex-grow">
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${tagStyle}">${escapeHTML(ann.tag)}</span>
+                                                <span class="text-xs text-slate-400 font-medium"><i class="fa-regular fa-calendar mr-1"></i>${escapeHTML(ann.date)}</span>
+                                            </div>
+                                            <h4 class="font-bold text-slate-800 text-base">${escapeHTML(ann.title)}</h4>
+                                            <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${escapeHTML(ann.content)}</p>
+                                        </div>
+                                        ${state.isTeacherMode ? `
+                                            <div class="flex items-center gap-1 shrink-0 self-end sm:self-start">
+                                                <button onclick="openAnnModal('${ann.id}')" class="p-2 rounded-lg text-slate-500 hover:text-teal-600 hover:bg-teal-50 transition" title="編輯公告">
+                                                    <i class="fa-solid fa-pen"></i>
+                                                </button>
+                                                <button onclick="confirmDeleteAnn('${ann.id}')" class="p-2 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition" title="刪除公告">
+                                                    <i class="fa-solid fa-trash-can"></i>
+                                                </button>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+
+                    <!-- 主要大綱 (主綱) 與次綱列表 -->
+                    <section class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
+                                    <i class="fa-solid fa-layer-group text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-800">地球科學課程主綱與次綱</h3>
+                                    <p class="text-xs text-slate-500">點選任一次綱即可切換至該單元的獨立教學分頁</p>
+                                </div>
+                            </div>
+                            ${state.isTeacherMode ? `
+                                <button onclick="openUnitModal()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium transition flex items-center gap-2 shadow-sm">
+                                    <i class="fa-solid fa-folder-plus"></i> 新增主綱
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        ${state.data.units.length === 0 ? `
+                            <div class="bg-white rounded-2xl p-10 text-center border border-dashed border-slate-300 text-slate-400">
+                                尚未建立任何課程主綱。
+                            </div>
+                        ` : `
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                ${state.data.units.map((unit, idx) => {
+                                    const theme = COLOR_THEMES[unit.color] || COLOR_THEMES.indigo;
+                                    return `
+                                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col overflow-hidden hover:shadow-md transition">
+                                            <!-- 主綱卡片標頭 -->
+                                            <div class="bg-gradient-to-r ${theme.bg} p-5 text-white">
+                                                <div class="flex items-start justify-between gap-3">
+                                                    <div class="flex items-start gap-3">
+                                                        <div class="w-11 h-11 rounded-xl ${theme.iconBg} flex items-center justify-center shrink-0 mt-0.5">
+                                                            <i class="fa-solid ${escapeHTML(unit.icon || 'fa-book')} text-lg"></i>
+                                                        </div>
+                                                        <div>
+                                                            <span class="text-[11px] uppercase tracking-wider text-white/70 font-semibold">主綱 0${idx + 1}</span>
+                                                            <h4 class="text-lg sm:text-xl font-bold leading-snug">${escapeHTML(unit.title)}</h4>
+                                                        </div>
+                                                    </div>
+                                                    ${state.isTeacherMode ? `
+                                                        <div class="flex items-center gap-1 shrink-0">
+                                                            <button onclick="openUnitModal('${unit.id}')" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition" title="編輯主綱">
+                                                                <i class="fa-solid fa-pen text-xs"></i>
+                                                            </button>
+                                                            <button onclick="confirmDeleteUnit('${unit.id}')" class="p-2 rounded-lg bg-white/10 hover:bg-rose-600 text-white transition" title="刪除主綱">
+                                                                <i class="fa-solid fa-trash-can text-xs"></i>
+                                                            </button>
+                                                        </div>
+                                                    ` : ''}
+                                                </div>
+                                                <p class="text-xs sm:text-sm text-white/80 mt-3 leading-relaxed">${escapeHTML(unit.description)}</p>
+                                            </div>
+
+                                            <!-- 次綱清單 -->
+                                            <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                                                <div class="space-y-2.5">
+                                                    ${unit.lessons.length === 0 ? `
+                                                        <div class="text-xs text-slate-400 italic py-4 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                                                            此主綱尚無次綱單元
+                                                        </div>
+                                                    ` : unit.lessons.map(les => `
+                                                        <div onclick="goLesson('${unit.id}', '${les.id}')" class="group flex items-center justify-between p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100/90 border border-slate-200/80 ${theme.border} transition cursor-pointer">
+                                                            <div class="flex items-center gap-3 min-w-0">
+                                                                <div class="w-8 h-8 rounded-lg bg-white ${theme.accent} shadow-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                                                    <i class="fa-solid fa-file-lines text-sm"></i>
+                                                                </div>
+                                                                <div class="min-w-0">
+                                                                    <div class="font-semibold text-slate-700 group-hover:text-deepsea-900 truncate text-sm sm:text-base">${escapeHTML(les.title)}</div>
+                                                                    <div class="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5">
+                                                                        <span><i class="fa-solid fa-bullseye mr-1"></i>${(les.objectives || []).length} 項目標</span>
+                                                                        ${les.youtubeUrl ? `<span class="text-rose-500"><i class="fa-brands fa-youtube mr-0.5"></i>含影片</span>` : ''}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="flex items-center gap-1.5 shrink-0 ml-2">
+                                                                <span class="text-xs font-semibold ${theme.accent} opacity-0 group-hover:opacity-100 transition hidden sm:inline">閱讀 →</span>
+                                                                ${state.isTeacherMode ? `
+                                                                    <button onclick="event.stopPropagation(); openLessonModal('${unit.id}', '${les.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-600 hover:bg-teal-100 transition" title="編輯次綱">
+                                                                        <i class="fa-solid fa-pen text-xs"></i>
+                                                                    </button>
+                                                                    <button onclick="event.stopPropagation(); confirmDeleteLesson('${unit.id}', '${les.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-100 transition" title="刪除次綱">
+                                                                        <i class="fa-solid fa-trash-can text-xs"></i>
+                                                                    </button>
+                                                                ` : ''}
+                                                            </div>
+                                                        </div>
+                                                    `).join('')}
+                                                </div>
+
+                                                ${state.isTeacherMode ? `
+                                                    <div class="pt-2 border-t border-slate-100">
+                                                        <button onclick="openLessonModal('${unit.id}')" class="w-full py-2 rounded-xl border border-dashed border-teal-400 text-teal-700 hover:bg-teal-50 text-sm font-medium transition flex items-center justify-center gap-1.5">
+                                                            <i class="fa-solid fa-plus"></i> 新增次綱單元
+                                                        </button>
+                                                    </div>
+                                                ` : ''}
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        `}
+                    </section>
+                </div>
+            `;
+        }
+
+        function renderLessonView() {
+            const unit = state.data.units.find(u => u.id === state.route.unitId);
+            const lesson = unit ? unit.lessons.find(l => l.id === state.route.subId) : null;
+            if (!unit || !lesson) return '';
+
+            const theme = COLOR_THEMES[unit.color] || COLOR_THEMES.indigo;
+            const ytEmbedUrl = getYouTubeEmbedUrl(lesson.youtubeUrl);
+
+            // 計算上一個 / 下一個次綱
+            const flatLessons = [];
+            state.data.units.forEach(u => {
+                u.lessons.forEach(l => flatLessons.push({ unitId: u.id, subId: l.id, title: l.title }));
+            });
+            const currentIdx = flatLessons.findIndex(x => x.unitId === unit.id && x.subId === lesson.id);
+            const prevItem = currentIdx > 0 ? flatLessons[currentIdx - 1] : null;
+            const nextItem = currentIdx >= 0 && currentIdx < flatLessons.length - 1 ? flatLessons[currentIdx + 1] : null;
+
+            // 將講義內容依空行分段呈現
+            const paragraphs = (lesson.content || '').split(/\n\s*\n/).filter(p => p.trim() !== '');
+
+            return `
+                <div class="space-y-6 fade-in">
+                    <!-- 麵包屑與操作列 -->
+                    <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <nav class="flex items-center flex-wrap gap-1.5 text-sm text-slate-500">
+                            <button onclick="goHome()" class="hover:text-teal-600 font-medium flex items-center gap-1 transition">
+                                <i class="fa-solid fa-house"></i> 首頁
+                            </button>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                            <span class="font-medium text-slate-600">${escapeHTML(unit.title)}</span>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                            <span class="font-bold text-deepsea-900">${escapeHTML(lesson.title)}</span>
+                        </nav>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="copyShareUrl()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="複製本單元獨立網址">
+                                <i class="fa-solid fa-link text-teal-600"></i> 分享本頁
+                            </button>
+                            ${state.isTeacherMode ? `
+                                <button onclick="openLessonModal('${unit.id}', '${lesson.id}')" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-pen-to-square"></i> 編輯本頁講義
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <!-- 教學內容主體卡片 -->
+                    <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <!-- 標頭與學習目標 -->
+                        <div class="bg-gradient-to-r ${theme.bg} p-6 sm:p-8 text-white">
+                            <div class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/15 px-3 py-1 rounded-full mb-3 border border-white/20">
+                                <i class="fa-solid ${escapeHTML(unit.icon || 'fa-book')}"></i> ${escapeHTML(unit.title)}
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold mb-5">${escapeHTML(lesson.title)}</h2>
+                            
+                            ${(lesson.objectives && lesson.objectives.length > 0) ? `
+                                <div class="bg-black/20 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-white/15">
+                                    <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-bullseye"></i> 本節學習目標
+                                    </div>
+                                    <ul class="space-y-1.5 text-sm sm:text-base text-slate-100">
+                                        ${lesson.objectives.map(obj => `
+                                            <li class="flex items-start gap-2">
+                                                <i class="fa-solid fa-check text-teal-400 mt-1 text-xs shrink-0"></i>
+                                                <span>${escapeHTML(obj)}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- 正文內容區 -->
+                        <div class="p-6 sm:p-8 space-y-8">
+                            <!-- 詳細講義 -->
+                            <section class="space-y-4">
+                                <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2 border-b border-slate-200 pb-2.5">
+                                    <i class="fa-solid fa-book-open text-teal-600"></i> 課程講義與重點解析
+                                </h3>
+                                <div class="space-y-4">
+                                    ${paragraphs.length === 0 ? `<p class="text-slate-400 italic">尚無講義內容。</p>` : paragraphs.map(p => {
+                                        const isHighlight = p.trim().startsWith('【');
+                                        return `
+                                            <div class="${isHighlight ? 'bg-teal-50/60 border-l-4 border-teal-500 rounded-r-xl p-4 sm:p-5' : 'bg-slate-50/70 rounded-xl p-4 sm:p-5 border border-slate-100'} text-slate-700 leading-relaxed whitespace-pre-line text-sm sm:text-base">
+                                                ${escapeHTML(p.trim())}
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </section>
+
+                            <!-- YouTube 教學影片嵌入區 (選填) -->
+                            ${ytEmbedUrl ? `
+                                <section class="space-y-3">
+                                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                                        <i class="fa-brands fa-youtube text-rose-600 text-xl"></i> 輔助教學影片
+                                    </h3>
+                                    <div class="w-full max-w-3xl mx-auto aspect-video rounded-xl overflow-hidden shadow-md border border-slate-200 bg-black">
+                                        <iframe src="${ytEmbedUrl}" class="w-full h-full" title="YouTube 教學影片" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                    </div>
+                                </section>
+                            ` : ''}
+
+                            <!-- 延伸閱讀與簡報資源清單 -->
+                            ${(lesson.resources && lesson.resources.length > 0) ? `
+                                <section class="bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-3">
+                                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-teal-600"></i> 延伸閱讀與外部資源
+                                    </h3>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        ${lesson.resources.map(res => `
+                                            <a href="${escapeHTML(res.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-xl bg-white hover:bg-teal-50/70 border border-slate-200 hover:border-teal-300 transition group">
+                                                <div class="flex items-center gap-2.5 min-w-0">
+                                                    <i class="fa-solid fa-link text-teal-600 shrink-0"></i>
+                                                    <span class="text-sm font-medium text-slate-700 group-hover:text-teal-800 truncate">${escapeHTML(res.title)}</span>
+                                                </div>
+                                                <i class="fa-solid fa-external-link-alt text-xs text-slate-400 group-hover:text-teal-600 ml-2 shrink-0"></i>
+                                            </a>
+                                        `).join('')}
+                                    </div>
+                                </section>
+                            ` : ''}
+                        </div>
+                    </article>
+
+                    <!-- 底部單元切換與返回首頁 -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 pb-6">
+                        <button ${prevItem ? `onclick="goLesson('${prevItem.unitId}', '${prevItem.subId}')"` : 'disabled'} class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-sm font-medium transition flex items-center gap-3 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-chevron-left text-teal-600"></i>
+                            <div class="text-left min-w-0">
+                                <div class="text-[11px] text-slate-400">上一個次綱</div>
+                                <div class="text-sm font-bold truncate max-w-[200px]">${prevItem ? escapeHTML(prevItem.title) : '已是第一單元'}</div>
+                            </div>
+                        </button>
+
+                        <button onclick="goHome()" class="px-5 py-3 rounded-xl bg-deepsea-900 hover:bg-deepsea-800 text-white font-medium shadow-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-house"></i> 返回首頁總覽
+                        </button>
+
+                        <button ${nextItem ? `onclick="goLesson('${nextItem.unitId}', '${nextItem.subId}')"` : 'disabled'} class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-sm font-medium transition flex items-center justify-end gap-3 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <div class="text-right min-w-0">
+                                <div class="text-[11px] text-slate-400">下一個次綱</div>
+                                <div class="text-sm font-bold truncate max-w-[200px]">${nextItem ? escapeHTML(nextItem.title) : '已是最後單元'}</div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-teal-600"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFooter() {
+            return `
+                <footer class="bg-deepsea-950 text-slate-400 py-6 border-t border-deepsea-900 text-xs sm:text-sm">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-earth-asia text-teal-500"></i>
+                            <span>${escapeHTML(state.data.siteTitle)} © 2026</span>
+                        </div>
+                        <div class="text-slate-500">
+                            支援 GitHub Pages 靜態託管與單檔直接覆蓋更新
+                        </div>
+                    </div>
+                </footer>
+            `;
+        }
+
+        // ==================== 4. 教師模式與互動操作 ====================
+        function toggleTeacherMode(checked) {
+            state.isTeacherMode = checked;
+            renderApp();
+            showToast(checked ? '已進入「教師編輯模式」' : '已切換回「學生瀏覽模式」', 'info');
+        }
+
+        function copyShareUrl() {
+            const url = window.location.href.replace(/([?&])admin=1(&|$)/, '$1').replace(/[?&]$/, '');
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製本單元分享網址！');
+            } catch (e) {
+                showToast('無法自動複製，請手動複製網址列', 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // ==================== 5. Modal 表單：公佈欄 CRUD ====================
+        function openAnnModal(annId = null) {
+            const ann = annId ? state.data.announcements.find(a => a.id === annId) : null;
+            const today = new Date().toISOString().split('T')[0];
+
+            showModal(`
+                <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden fade-in">
+                    <div class="bg-deepsea-950 text-white px-6 py-4 flex items-center justify-between">
+                        <h3 class="font-bold text-lg">${ann ? '編輯公告' : '新增最新消息'}</h3>
+                        <button onclick="closeModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    </div>
+                    <form onsubmit="saveAnn(event, '${annId || ''}')" class="p-6 space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">公告標籤</label>
+                                <select id="f-ann-tag" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                                    ${['重要', '考試', '作業', '一般'].map(t => `<option value="${t}" ${ann && ann.tag === t ? 'selected' : ''}>${t}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">發佈日期</label>
+                                <input id="f-ann-date" type="date" required value="${ann ? escapeHTML(ann.date) : today}" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">公告標題</label>
+                            <input id="f-ann-title" type="text" required value="${ann ? escapeHTML(ann.title) : ''}" placeholder="請輸入公告標題" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">公告內容</label>
+                            <textarea id="f-ann-content" rows="4" required placeholder="請輸入詳細公告內容..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">${ann ? escapeHTML(ann.content) : ''}</textarea>
+                        </div>
+                        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">取消</button>
+                            <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-sm font-medium shadow-sm">儲存公告</button>
+                        </div>
+                    </form>
+                </div>
+            `);
+        }
+
+        function saveAnn(e, annId) {
+            e.preventDefault();
+            const payload = {
+                id: annId || 'ann-' + Date.now(),
+                tag: document.getElementById('f-ann-tag').value,
+                date: document.getElementById('f-ann-date').value,
+                title: document.getElementById('f-ann-title').value.trim(),
+                content: document.getElementById('f-ann-content').value.trim()
+            };
+            if (annId) {
+                const idx = state.data.announcements.findIndex(a => a.id === annId);
+                if (idx !== -1) state.data.announcements[idx] = payload;
+            } else {
+                state.data.announcements.unshift(payload);
+            }
+            saveDraft();
+            closeModal();
+            renderApp();
+            showToast(annId ? '公告已更新（本地草稿）' : '已新增公告（本地草稿）');
+        }
+
+        function confirmDeleteAnn(annId) {
+            showConfirmModal('刪除公告', '確定要刪除這則公告嗎？', () => {
+                state.data.announcements = state.data.announcements.filter(a => a.id !== annId);
+                saveDraft();
+                renderApp();
+                showToast('公告已刪除');
+            });
+        }
+
+        // ==================== 6. Modal 表單：主綱 CRUD ====================
+        function openUnitModal(unitId = null) {
+            const unit = unitId ? state.data.units.find(u => u.id === unitId) : null;
+            const icons = [
+                { val: 'fa-meteor', label: '天文宇宙 (流星)' },
+                { val: 'fa-volcano', label: '地質板塊 (火山)' },
+                { val: 'fa-cloud-sun-rain', label: '大氣氣象 (雲雨)' },
+                { val: 'fa-water', label: '海洋水文 (海浪)' },
+                { val: 'fa-earth-asia', label: '地球系統 (地球)' },
+                { val: 'fa-mountain', label: '地形造山 (山脈)' }
+            ];
+            const colors = [
+                { val: 'indigo', label: '深空靛藍' },
+                { val: 'amber',  label: '大地琥珀' },
+                { val: 'sky',    label: '晴空湛藍' },
+                { val: 'teal',   label: '海洋青綠' },
+                { val: 'slate',  label: '板岩質感' }
+            ];
+
+            showModal(`
+                <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden fade-in">
+                    <div class="bg-deepsea-950 text-white px-6 py-4 flex items-center justify-between">
+                        <h3 class="font-bold text-lg">${unit ? '編輯課程主綱' : '新增課程主綱'}</h3>
+                        <button onclick="closeModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    </div>
+                    <form onsubmit="saveUnit(event, '${unitId || ''}')" class="p-6 space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">主綱標題</label>
+                            <input id="f-unit-title" type="text" required value="${unit ? escapeHTML(unit.title) : ''}" placeholder="例如：第五章 地球資源與永續發展" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">主綱簡介</label>
+                            <textarea id="f-unit-desc" rows="3" required placeholder="簡述本章節學習範疇..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">${unit ? escapeHTML(unit.description) : ''}</textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">主題圖示</label>
+                                <select id="f-unit-icon" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                                    ${icons.map(i => `<option value="${i.val}" ${unit && unit.icon === i.val ? 'selected' : ''}>${i.label}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">卡片色系</label>
+                                <select id="f-unit-color" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                                    ${colors.map(c => `<option value="${c.val}" ${unit && unit.color === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">取消</button>
+                            <button type="submit" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium shadow-sm">儲存主綱</button>
+                        </div>
+                    </form>
+                </div>
+            `);
+        }
+
+        function saveUnit(e, unitId) {
+            e.preventDefault();
+            const title = document.getElementById('f-unit-title').value.trim();
+            const description = document.getElementById('f-unit-desc').value.trim();
+            const icon = document.getElementById('f-unit-icon').value;
+            const color = document.getElementById('f-unit-color').value;
+
+            if (unitId) {
+                const u = state.data.units.find(x => x.id === unitId);
+                if (u) { u.title = title; u.description = description; u.icon = icon; u.color = color; }
+            } else {
+                state.data.units.push({
+                    id: 'unit-' + Date.now(),
+                    title, description, icon, color,
+                    lessons: []
+                });
+            }
+            saveDraft();
+            closeModal();
+            renderApp();
+            showToast(unitId ? '主綱已更新' : '已新增主綱');
+        }
+
+        function confirmDeleteUnit(unitId) {
+            const unit = state.data.units.find(u => u.id === unitId);
+            if (!unit) return;
+            showConfirmModal('刪除課程主綱', `確定要刪除「${unit.title}」嗎？其底下的所有次綱與講義內容也會一併刪除！`, () => {
+                state.data.units = state.data.units.filter(u => u.id !== unitId);
+                saveDraft();
+                renderApp();
+                showToast('已刪除課程主綱');
+            });
+        }
+
+        // ==================== 7. Modal 表單：次綱與教學內容 CRUD ====================
+        function openLessonModal(unitId, subId = null) {
+            const unit = state.data.units.find(u => u.id === unitId);
+            if (!unit) return;
+            const lesson = subId ? unit.lessons.find(l => l.id === subId) : null;
+
+            const resourcesText = lesson && lesson.resources
+                ? lesson.resources.map(r => `${r.title} | ${r.url}`).join('\n')
+                : '';
+
+            showModal(`
+                <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden fade-in">
+                    <div class="bg-deepsea-950 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-file-pen text-amber-400"></i> ${lesson ? '編輯次綱教學內容' : '新增次綱單元'}
+                        </h3>
+                        <button onclick="closeModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    </div>
+                    <form onsubmit="saveLesson(event, '${unitId}', '${subId || ''}')" class="p-6 space-y-4 overflow-y-auto flex-grow">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">次綱標題</label>
+                            <input id="f-les-title" type="text" required value="${lesson ? escapeHTML(lesson.title) : ''}" placeholder="例如：2-3 岩石循環與礦物辨識" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">學習目標 <span class="text-xs font-normal text-slate-400">(每行一項條列目標)</span></label>
+                            <textarea id="f-les-obj" rows="3" placeholder="例如：\n理解三大岩類的形成過程\n辨識常見造岩礦物特徵" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">${lesson ? escapeHTML((lesson.objectives || []).join('\n')) : ''}</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">詳細講義內容 <span class="text-xs font-normal text-slate-400">(空一行自動分段；段落開頭加「【標題】」可套用重點框樣式)</span></label>
+                            <textarea id="f-les-content" rows="7" required placeholder="請輸入課程講義正文..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none leading-relaxed">${lesson ? escapeHTML(lesson.content || '') : ''}</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">YouTube 教學影片網址 <span class="text-xs font-normal text-slate-400">(選填，貼上一般 YouTube 網址即可自動嵌入)</span></label>
+                            <input id="f-les-yt" type="url" value="${lesson ? escapeHTML(lesson.youtubeUrl || '') : ''}" placeholder="https://www.youtube.com/watch?v=..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">延伸閱讀 / 簡報連結清單 <span class="text-xs font-normal text-slate-400">(每行一筆，格式：連結名稱 | 網址)</span></label>
+                            <textarea id="f-les-res" rows="3" placeholder="中央氣象署 | https://www.cwa.gov.tw/\n上課投影片 PDF | https://example.com/slide.pdf" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none font-mono">${escapeHTML(resourcesText)}</textarea>
+                        </div>
+                        <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 shrink-0">
+                            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">取消</button>
+                            <button type="submit" class="px-5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium shadow-sm">儲存次綱內容</button>
+                        </div>
+                    </form>
+                </div>
+            `);
+        }
+
+        function saveLesson(e, unitId, subId) {
+            e.preventDefault();
+            const unit = state.data.units.find(u => u.id === unitId);
+            if (!unit) return;
+
+            const objectives = document.getElementById('f-les-obj').value
+                .split('\n').map(s => s.trim()).filter(Boolean);
+
+            const resources = document.getElementById('f-les-res').value
+                .split('\n').map(line => line.trim()).filter(Boolean)
+                .map(line => {
+                    const parts = line.split('|');
+                    if (parts.length >= 2) {
+                        return { title: parts[0].trim(), url: parts.slice(1).join('|').trim() };
+                    }
+                    return { title: line, url: line };
+                });
+
+            const payload = {
+                id: subId || 'sub-' + Date.now(),
+                title: document.getElementById('f-les-title').value.trim(),
+                objectives,
+                content: document.getElementById('f-les-content').value.trim(),
+                youtubeUrl: document.getElementById('f-les-yt').value.trim(),
+                resources
+            };
+
+            if (subId) {
+                const idx = unit.lessons.findIndex(l => l.id === subId);
+                if (idx !== -1) unit.lessons[idx] = payload;
+            } else {
+                unit.lessons.push(payload);
+            }
+
+            saveDraft();
+            closeModal();
+            renderApp();
+            showToast(subId ? '次綱講義已更新（本地草稿）' : '已新增次綱單元');
+        }
+
+        function confirmDeleteLesson(unitId, subId) {
+            const unit = state.data.units.find(u => u.id === unitId);
+            const lesson = unit ? unit.lessons.find(l => l.id === subId) : null;
+            if (!lesson) return;
+
+            showConfirmModal('刪除次綱單元', `確定要刪除次綱「${lesson.title}」嗎？`, () => {
+                unit.lessons = unit.lessons.filter(l => l.id !== subId);
+                saveDraft();
+                if (state.route.view === 'lesson' && state.route.subId === subId) {
+                    goHome();
+                } else {
+                    renderApp();
+                }
+                showToast('已刪除次綱單元');
+            });
+        }
+
+        // ==================== 8. GitHub Pages 發佈中心 (一鍵覆蓋匯出) ====================
+        function openPublishModal() {
+            showModal(`
+                <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden fade-in">
+                    <div class="bg-deepsea-950 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <i class="fa-brands fa-github text-xl"></i> GitHub Pages 發佈與備份中心
+                        </h3>
+                        <button onclick="closeModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    </div>
+                    <div class="p-6 space-y-5 overflow-y-auto">
+                        <!-- 狀態橫幅 -->
+                        <div class="p-4 rounded-xl border ${state.hasDraft ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-teal-50 border-teal-200 text-teal-900'} text-sm flex items-start gap-3">
+                            <i class="fa-solid ${state.hasDraft ? 'fa-circle-exclamation text-amber-600' : 'fa-circle-check text-teal-600'} text-lg mt-0.5"></i>
+                            <div>
+                                <div class="font-bold">${state.hasDraft ? '您有尚未發佈至 GitHub 的本地草稿' : '目前資料與線上版本同步'}</div>
+                                <p class="text-xs mt-1 opacity-90">
+                                    所有編輯目前暫存於您的瀏覽器。請選擇下方任一方式匯出檔案，並直接上傳覆蓋 GitHub 專案中的同名檔案即可完成全班同步更新。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 方案 A：一鍵下載完整 index.html -->
+                        <div class="p-5 rounded-xl border-2 border-teal-500 bg-teal-50/30 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-deepsea-950 text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-file-code text-teal-600"></i> 方式一：一鍵下載完整 index.html
+                                </span>
+                                <span class="text-[11px] font-bold bg-teal-600 text-white px-2.5 py-0.5 rounded-full">最推薦・單檔覆蓋</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                自動將您最新的公告、主綱、次綱與講義打包進乾淨的 <code class="bg-slate-200 px-1 rounded">index.html</code> 中。下載後直接拖曳覆蓋 GitHub 專案的 <code class="bg-slate-200 px-1 rounded">index.html</code> 即可，完全免改程式碼。
+                            </p>
+                            <button onclick="exportCompleteHTML()" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-download"></i> 下載最新 index.html（直接覆蓋 GitHub）
+                            </button>
+                        </div>
+
+                        <!-- 方案 B：一鍵下載 data.json -->
+                        <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+                            <div class="font-bold text-slate-800 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-file-export text-sky-600"></i> 方式二：下載純資料檔 data.json（資料分離覆蓋）
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                網頁在 GitHub Pages 上會自動優先讀取同目錄下的 <code class="bg-slate-200 px-1 rounded">data.json</code>。未來只需更新並覆蓋此 JSON 檔，不需動到 HTML 程式本體。
+                            </p>
+                            <button onclick="exportDataJSON()" class="w-full py-2.5 rounded-xl bg-deepsea-900 hover:bg-deepsea-800 text-white font-medium text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-download"></i> 下載 data.json
+                            </button>
+                        </div>
+
+                        <!-- 輔助工具：匯入與還原 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200">
+                            <label class="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-sm font-medium transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-file-import text-teal-600"></i> 匯入 JSON 備份檔
+                                <input type="file" accept=".json" class="hidden" onchange="importDataJSON(event)">
+                            </label>
+                            <button onclick="confirmDiscardDraft()" ${state.hasDraft ? '' : 'disabled'} class="py-2.5 px-4 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-rose-600 text-sm font-medium transition flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                                <i class="fa-solid fa-rotate-left"></i> 捨棄本地草稿（還原線上版）
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        // 核心功能：複製 DOM 並組裝乾淨完整的 index.html 下載
+        function exportCompleteHTML() {
+            try {
+                const clone = document.documentElement.cloneNode(true);
+
+                // 1. 清空動態渲染容器，確保輸出的 HTML 乾淨無殘留 DOM
+                ['app', 'modal-root', 'toast-root'].forEach(id => {
+                    const el = clone.querySelector('#' + id);
+                    if (el) el.innerHTML = '';
+                });
+
+                // 2. 移除 Tailwind CDN 執行期自動注入的 <style> 標籤，保留自訂樣式
+                clone.querySelectorAll('head style').forEach(styleEl => {
+                    if (styleEl.id !== 'custom-styles') {
+                        styleEl.remove();
+                    }
+                });
+
+                // 3. 將最新資料寫入複製節點的 <script id="app-data">
+                const dataScript = clone.querySelector('#app-data');
+                if (dataScript) {
+                    const safeJson = JSON.stringify(state.data, null, 2).replace(/<\/script>/gi, '<\\/script>');
+                    dataScript.textContent = '\n' + safeJson + '\n    ';
+                }
+
+                // 4. 組合完整文件並觸發下載
+                const finalHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+                triggerDownload(finalHtml, 'index.html', 'text/html;charset=utf-8');
+                showToast('已下載最新 index.html！請直接上傳覆蓋 GitHub');
+            } catch (err) {
+                console.error(err);
+                showToast('匯出 index.html 失敗，請改用匯出 data.json', 'error');
+            }
+        }
+
+        function exportDataJSON() {
+            const jsonStr = JSON.stringify(state.data, null, 2);
+            triggerDownload(jsonStr, 'data.json', 'application/json;charset=utf-8');
+            showToast('已下載 data.json！請上傳覆蓋 GitHub 根目錄');
+        }
+
+        function importDataJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Array.isArray(parsed.units) && Array.isArray(parsed.announcements)) {
+                        state.data = parsed;
+                        saveDraft();
+                        closeModal();
+                        goHome();
+                        showToast('JSON 資料匯入成功！');
+                    } else {
+                        showToast('JSON 格式不正確，缺少 units 或 announcements', 'error');
+                    }
+                } catch (err) {
+                    showToast('檔案解析失敗，請確認是否為有效的 JSON 檔', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function confirmDiscardDraft() {
+            showConfirmModal(
+                '捨棄本地草稿',
+                '確定要清除所有尚未發佈的本地修改，並還原為目前的線上版本嗎？',
+                () => {
+                    localStorage.removeItem(DRAFT_STORAGE_KEY);
+                    state.data = deepClone(state.onlineData);
+                    state.hasDraft = false;
+                    closeModal();
+                    goHome();
+                    showToast('已捨棄草稿並還原為線上版本', 'info');
+                }
+            );
+        }
+
+        // ==================== 9. 通用工具函式 ====================
+        function triggerDownload(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function getYouTubeEmbedUrl(url) {
+            if (!url) return null;
+            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+        }
+
+        function showModal(innerHtml) {
+            const root = document.getElementById('modal-root');
+            root.innerHTML = `
+                <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onclick="if(event.target === this) closeModal()">
+                    ${innerHtml}
+                </div>
+            `;
+        }
+
+        function closeModal() {
+            document.getElementById('modal-root').innerHTML = '';
+        }
+
+        function showConfirmModal(title, message, onConfirm) {
+            window._pendingConfirmAction = onConfirm;
+            showModal(`
+                <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4 fade-in">
+                    <div class="flex items-center gap-3 text-rose-600">
+                        <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800">${escapeHTML(title)}</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(message)}</p>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">取消</button>
+                        <button onclick="executePendingConfirm()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium shadow-sm">確定執行</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function executePendingConfirm() {
+            closeModal();
+            if (typeof window._pendingConfirmAction === 'function') {
+                const fn = window._pendingConfirmAction;
+                window._pendingConfirmAction = null;
+                fn();
+            }
+        }
+
+        function showToast(msg, type = 'success') {
+            const root = document.getElementById('toast-root');
+            const toast = document.createElement('div');
+            const iconClass = type === 'error'
+                ? 'fa-circle-exclamation text-rose-400'
+                : type === 'info'
+                    ? 'fa-circle-info text-sky-400'
+                    : 'fa-circle-check text-teal-400';
+
+            toast.className = 'bg-deepsea-950 text-white px-4 py-3 rounded-xl shadow-xl border border-deepsea-700 flex items-center gap-2.5 text-sm font-medium fade-in pointer-events-auto';
+            toast.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${escapeHTML(msg)}</span>`;
+            root.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function deepClone(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // 啟動應用程式
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
